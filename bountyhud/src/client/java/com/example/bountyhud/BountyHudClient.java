@@ -26,6 +26,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Random;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.argument;
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
@@ -95,6 +98,9 @@ public class BountyHudClient implements ClientModInitializer {
             }
         });
 
+                ClientReceiveMessageEvents.GAME.register((message, overlay) -> {
+            if (!overlay) onServerMessage(message.getString());
+        });
         HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,
             Identifier.fromNamespaceAndPath("bountyhud", "bounties"), this::render);
 
@@ -161,6 +167,24 @@ public class BountyHudClient implements ClientModInitializer {
         });
     }
 
+        // Matches: "Zen1000 added $ 5M to your bounty."
+    private static final Pattern BOUNTY_MSG = Pattern.compile(
+        "^\\s*(\\S+) added \\$\\s*([0-9][0-9.,]*[KkMmBb]?) to your bounty\\.?\\s*$");
+
+    static void onServerMessage(String text) {
+        Matcher m = BOUNTY_MSG.matcher(text);
+        if (!m.matches()) return;
+        long amt;
+        try {
+            amt = parseAmount(m.group(2).replace(",", ""));
+        } catch (Exception e) {
+            return;
+        }
+        if (amt <= 0) return;
+        Minecraft mc = Minecraft.getInstance();
+        String me = mc.player != null ? mc.player.getName().getString() : "You";
+        mc.execute(() -> addBounty(me, amt));
+    }
     static void addBounty(String player, long amount) {
         long created = System.currentTimeMillis();
         Tier tier = tierFor(amount);
