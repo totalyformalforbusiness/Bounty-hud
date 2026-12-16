@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "bountyhud",
+  "version": "${version}",
+  "name": "Bounty HUD",
+  "description": "Shows each bounty as its own animated box on your HUD, with tiered effects and a settings screen (press \\).",
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.example.bountyhud.BountyHudClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
