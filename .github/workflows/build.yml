@@ -16,7 +16,8 @@ jobs:
         with:
           gradle-version: 9.6.0
       - run: gradle build
+        working-directory: bountyhud
       - uses: actions/upload-artifact@v4
         with:
           name: bountyhud-jar
-          path: build/libs/*.jar
+          path: bountyhud/build/libs/*.jar
