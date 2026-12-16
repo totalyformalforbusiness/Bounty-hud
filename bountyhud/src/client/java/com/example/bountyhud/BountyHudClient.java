@@ -364,7 +364,7 @@ public class BountyHudClient implements ClientModInitializer {
         c.fill(x, y, x + BOX_W, y + 1, 0xFF1A1A1A); // wire
         for (int px = x + 6, k = 0; px < x + BOX_W - 4; px += 14, k++) {
             float tw = 0.55f + 0.45f * Mth.sin(now / 260f + k * 1.7f);
-            int col = withAlpha(cols[(k + (int) (now / 700)) % cols.length], tw);
+            int col = withAlpha(cols[Math.floorMod(k + (int) (now / 700), cols.length)], tw);
             c.fill(px, y + 1, px + 3, y + 4, col);
         }
     }
