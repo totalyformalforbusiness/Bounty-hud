@@ -88,7 +88,7 @@ public class BountyHudClient implements ClientModInitializer {
         KeyMapping.Category category = KeyMapping.Category.register(
             Identifier.fromNamespaceAndPath("bountyhud", "main"));
         SETTINGS_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-            "key.bountyhud.settings", InputConstants.Type.KEYSYM, InputConstants.KEY_BACKSLASH, category));
+            "key.bountyhud.settings", 92, category));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (SETTINGS_KEY.consumeClick()) {
                 if (client.gui.screen() == null) client.gui.setScreen(new BountySettingsScreen(null));
@@ -190,7 +190,7 @@ public class BountyHudClient implements ClientModInitializer {
     // ------------------------------------------------------------------
     private void render(GuiGraphicsExtractor c, DeltaTracker tick) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.options.hideGui || BOUNTIES.isEmpty()) return;
+        if (BOUNTIES.isEmpty()) return;
 
         Font font = mc.font;
         int W = mc.getWindow().getGuiScaledWidth();
