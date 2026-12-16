@@ -3,7 +3,7 @@
   "id": "bountyhud",
   "version": "${version}",
   "name": "Bounty HUD",
-  "description": "Shows each bounty as its own animated box on your HUD, with tiered effects and a settings screen (press \\).",
+  "description": "Animated bounty boxes with tiered effects and a settings screen. Press backslash to open settings.",
   "license": "MIT",
   "environment": "client",
   "entrypoints": {
